@@ -32,6 +32,10 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-cache</artifactId>
+		</dependency>
 
 		<dependency>
 			<groupId>com.h2database</groupId>
@@ -119,6 +123,19 @@
 						<!-- Explicit image name to avoid default tagging warnings -->
 						<image>explorecali-jpa:${project.version}</image>
 					</to>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+				<version>3.6.0</version>
+				<configuration>
+					<configLocation>${project.basedir}/config/checkstyle/checkstyle.xml</configLocation>
+					<includeTestSourceDirectory>false</includeTestSourceDirectory>
+					<includes>**/recommendation/**/*.java,**/repo/TourRatingRepository.java</includes>
+					<consoleOutput>true</consoleOutput>
+					<violationSeverity>error</violationSeverity>
 				</configuration>
 			</plugin>
 		</plugins>

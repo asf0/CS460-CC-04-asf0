@@ -71,7 +71,7 @@ This lab walks you through deploying the **Explore California JPA** project to *
 
   * ECR repo `explorecali-jpa` with an image pushed
   * CloudWatch Log Group `/ecs/explorecali-jpa`
-  * RDS MySQL instance **explorecali-db** (endpoint noted, DB `explorecali` created)
+  * RDS MySQL instance **database-1** (endpoint noted, DB `database-1` created)
   * **IAM Task Execution Role** attached in task definition
   * **ECS Cluster** created
   * **Task Definition (Fargate)** with port **8080** and DB env vars
@@ -170,7 +170,7 @@ flowchart LR
 
     subgraph PrivateSubnets[Private Subnets]
       ECS[EC2 Container Service - Fargate Task<br/>explorecali-jpa:8080]
-      RDS[(RDS MySQL<br/>explorecali-db:3306)]
+      RDS[(RDS MySQL<br/>database-1:3306)]
     end
 
     CW[(CloudWatch Logs)]
