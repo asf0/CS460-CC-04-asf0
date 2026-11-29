@@ -47,9 +47,25 @@ curl -X DELETE http://localhost:8080/packages/BB
 
 Use `docker compose down` to stop the services when finished.
 
-Awesome — here’s a **drop-in README.md** that includes **Mermaid diagrams** for the VPC/ECS/RDS architecture and the request flow. You can paste this directly into your repo.
+## Recommendation API
 
----
+Three additional endpoints recommend tours from aggregate ratings:
+
+```bash
+# Top 5 tours ranked by average rating (1 <= limit <= 100)
+curl http://localhost:8080/recommendations/top/5
+
+# 5 tours customer 123 has not rated yet (limit optional, defaults to 5)
+curl "http://localhost:8080/recommendations/customer/123?limit=5"
+
+# Invalid limits or customer ids return 400 Bad Request
+curl -i http://localhost:8080/recommendations/top/0
+
+# Clear the cached recommendations (204 No Content)
+curl -i -X DELETE http://localhost:8080/recommendations/cache
+```
+
+Recommendations are cached with Caffeine (`expireAfterWrite=10m`), evicted on a fixed ten-minute schedule, and clearable on demand via the cache endpoint above.
 
 # 🚀 CS-460 Explore California JPA – AWS Deployment Lab
 
