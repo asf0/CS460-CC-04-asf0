@@ -8,3 +8,18 @@ curl http://localhost:8080/packages
 
 # Delete the tour package
 curl -X DELETE http://localhost:8080/packages/BB
+
+# Top 5 tour recommendations (ranked by average rating)
+curl http://localhost:8080/recommendations/top/5
+
+# 5 tours customer 123 has not rated yet (limit optional, defaults to 5)
+curl "http://localhost:8080/recommendations/customer/123?limit=5"
+
+# Invalid limits or customer ids return 400 Bad Request
+curl -i http://localhost:8080/recommendations/top/0
+
+# Verify the cache end to end: fetch recommendations, clear the cache
+# (expect "HTTP/1.1 204" in the response), then fetch again
+curl -i http://localhost:8080/recommendations/top/5
+curl -i -X DELETE http://localhost:8080/recommendations/cache
+curl -i http://localhost:8080/recommendations/top/5
