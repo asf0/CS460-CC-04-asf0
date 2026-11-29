@@ -6,6 +6,7 @@ import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,7 +16,7 @@ import com.example.explorecalijpa.repo.TourRatingRepository;
  * Builds tour recommendations from rating aggregates.
  */
 @Service
-@CacheConfig(cacheNames = "topTourRecs")
+@CacheConfig(cacheNames = RecommendationCacheConfig.CACHE_NAME)
 public class RecommendationService {
 
   private final TourRatingRepository tourRatingRepository;
@@ -62,11 +63,13 @@ public class RecommendationService {
   }
 
   /**
-   * Clear all cached recommendations.
+   * Clear all cached recommendations. Runs on demand from the cache
+   * management endpoint and automatically every ten minutes.
    */
+  @Scheduled(fixedDelay = 600_000)
   @CacheEvict(allEntries = true)
   public void evictAll() {
-    // The annotation clears the cache; no work is needed here.
+    // The annotations clear the cache; no work is needed here.
   }
 
   private TourRecommendation toDto(TourSummary summary) {
