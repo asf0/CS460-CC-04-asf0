@@ -18,5 +18,8 @@ curl "http://localhost:8080/recommendations/customer/123?limit=5"
 # Invalid limits or customer ids return 400 Bad Request
 curl -i http://localhost:8080/recommendations/top/0
 
-# Clear the cached recommendations (204 No Content)
+# Verify the cache end to end: fetch recommendations, clear the cache
+# (expect "HTTP/1.1 204" in the response), then fetch again
+curl -i http://localhost:8080/recommendations/top/5
 curl -i -X DELETE http://localhost:8080/recommendations/cache
+curl -i http://localhost:8080/recommendations/top/5
